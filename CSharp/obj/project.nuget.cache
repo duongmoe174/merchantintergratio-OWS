@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "xE4jzDRUBMjpiBdRdEfddrJ88i5HZx2ASLAKKzjuArNGLx8rGR3CYc78bHgQdejbWa/aXTDEXi5EQecfFmYPJQ==",
+  "success": true,
+  "projectFilePath": "E:\\MerchantImplementation\\OnePayOWS\\CSharp\\CSharp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\duongtd\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}
