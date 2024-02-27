@@ -101,11 +101,15 @@ for key, value in data.items():
     ten_sv = str(value["Ten"])
     response = call_create_user_aum(makh, masv, ho_va_ten_dem, ten_sv)
     res_content = response.json()
-    if "name" in res_content and "accounts" in res_content:
-        df.iloc[i, 13] = str(res_content["name"])
-        df.iloc[i, 14] = str(res_content["accounts"]["account_number"])
+    if 200 == response.status_code:
+        if "name" in res_content and "accounts" in res_content:
+            df.iloc[i, 13] = str(res_content["name"])
+            df.iloc[i, 14] = str(res_content["accounts"]["account_number"])
+        else:
+            df.iloc[i, 13] = "conflict reference"
+            df.iloc[i, 14] = "conflict reference"
     else:
-        df.iloc[i, 13] = "conflict reference"
-        df.iloc[i, 14] = "conflict reference"
+        df.iloc[i, 13] = "Internal server error"
+        df.iloc[i, 14] = "Internal server error"
     i += 1
 df.to_excel(PATH_EXPORT_EXCEL, index=False)
