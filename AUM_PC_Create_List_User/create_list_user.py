@@ -73,9 +73,9 @@ def call_create_user_aum(makh: str, masv: str, ho_va_ten_dem: str, ten_sv: str):
 
 # Doc file Excel, khong dat ten cho cot
 df = pd.read_excel(PATH_READ_EXCEL)
-
+df_filled = df.fillna("")
 # Gop du lieu tu cot 2, 3 va 4 thanh mot dictionary cho moi dong
-column_1_4_subset = df.iloc[0:, 1:5].to_dict(orient="index")
+column_1_4_subset = df_filled.iloc[0:, 1:5].to_dict(orient="index")
 # bỏ dấu tiếng Việt
 data = {}
 for key, value in column_1_4_subset.items():
