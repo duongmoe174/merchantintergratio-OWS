@@ -7,7 +7,7 @@ class Progaram
 {
     static void Main(string[] args)
     {
-        //PaycollectTest.VerifyOWSIpn();
-        CListVAPC.CreateListVA();
+        // CListVAPC.UpdateNameListVA();
+        CListVAPC.UpdateNameListVA();
     }
 }

@@ -15,9 +15,9 @@ namespace PaycollectUtil
     {
         public static readonly string yyyyMMdd = "yyyyMMdd";
         public static readonly string yyyyMMddTHHmmssZ = "yyyyMMddTHHmmssZ";
-        public static readonly string partnerHashCode = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
-        public static readonly string partner = "DUONGTT";
-        public static readonly string domainPrefix = "https://dev.onepay.vn";
+        public static readonly string partnerHashCode = "57659650BA4CDCFFC324CA4F9E43086B";
+        public static readonly string partner = "OP_AUM1";
+        public static readonly string domainPrefix = "https://onepay.vn";
         public static readonly string urlPrefix = "/paycollect/api/v1";
 
         public static void CallCreateUser()
@@ -66,7 +66,7 @@ namespace PaycollectUtil
         public static void CallGetUser()
         {
             Console.WriteLine("========= START CALL GET USER =========");
-            string reference = "1703125428507";
+            string reference = "KH553766";
             DateTime currentDate = DateTime.UtcNow;
             string isoTime = currentDate.ToString(yyyyMMddTHHmmssZ, CultureInfo.InvariantCulture);
             IDictionary<string, string> headersSign = new Dictionary<string, string>();
@@ -180,13 +180,13 @@ namespace PaycollectUtil
 
             */
 
-            string requestHeader = "{\"X-OP-Date\":\"20231211T092506Z\",\"X-OP-Expires\":\"60000\",\"X-OP-Authorization\":\"OWS1-HMAC-SHA256 Credential=DUONGTT/20231211/onepay/paycollect/ows1_request,SignedHeaders=x-op-date;x-op-expires,Signature=9cc2656195cb72032d32dca9055a88bfc1515422f9799eec45b98217612b993c\",\"Content-Length\":\"374\",\"Content-type\":\"application/json\",\"Accept\":\"application/json\"}";
+            string requestHeader = "{\"X-OP-Date\":\"20240415T014044Z\",\"X-OP-Expires\":\"60000\",\"X-OP-Authorization\":\"OWS1-HMAC-SHA256 Credential=TESTPC1/20240415/onepay/paycollect/ows1_request,SignedHeaders=x-op-date;x-op-expires,Signature=a7cf76950862dbfca1b2e7f67f0dc1d7b7008606a4bdc4935d4007e43f27bd9a\",\"Content-Length\":\"374\",\"Content-type\":\"application/json\",\"Accept\":\"application/json\"}";
             JsonDocument jsonReqHeader = JsonDocument.Parse(requestHeader);
             string requestAuthorization = jsonReqHeader.RootElement.GetProperty(Authorization.X_OP_AUTHORIZATION_HEADER).GetString();
             string requestOWSDate = jsonReqHeader.RootElement.GetProperty(Authorization.X_OP_DATE_HEADER).GetString();
             string requestOWSExpries = jsonReqHeader.RootElement.GetProperty(Authorization.X_OP_EXPIRES_HEADER).GetString();
 
-            string requestContent = "{\"bank_txn_ref\":\"BILDR9HC6ZPk64RlJCi\",\"create_time\":\"2023-12-11 16:28:04\",\"state\":\"Successful\",\"amount\":\"1000\",\"remark\":\"chuyen tien\",\"currency\":\"VND\",\"user\":{\"id\":\"USRBAEBC4737BCCE99E\",\"reference\":\"1702286519289\",\"name\":\"Duongtt\"},\"account\":{\"id\":\"ACC4EB3B682706F80D7\",\"account_number\":\"0000000000109990\",\"bank_name\":\"BIDV\",\"swift_code\":\"BIDVVNVX\"},\"merchant_id\":\"DUONGTT\"}";
+            string requestContent = "{\"bank_txn_ref\":\"BIL-MS4hA9p7QH-5up\",\"create_time\":\"2024-04-15 08:40:52\",\"state\":\"Successful\",\"amount\":\"150000\",\"currency\":\"VND\",\"remark\":\"chuyen tien 15\",\"user\":{ \"id\":\"USR0D00D76D5DF3A5E8\",\"reference\":\"1713145213906\",\"name\":\"TRAN MON\"},\"account\":{ \"id\":\"ACC40D69176842E7051\",\"account_number\":\"8888880000000403\",\"bank_name\":\"BIDV\",\"swift_code\":\"BIDVVNVX\"},\"merchant_id\":\"TESTPC1\"}";
 
             JObject jsonContent = JsonConvert.DeserializeObject<JObject>(requestContent);
 
@@ -195,7 +195,7 @@ namespace PaycollectUtil
             Console.WriteLine(json1);
             Console.WriteLine("==================" + json1.Equals(requestContent) + "==================");
 
-            string requestURL = "https://webhook.site/be30d370-f469-4db6-bfc2-14c50c72b7f4?id=TCLFE85427631D6D620";
+            string requestURL = "https://dev-apigw.vinhomes.vn/web/api/v1/payment/onepay/NotifyFundTransfer?id=TCL7FB820851549C021";
 
             IDictionary<string, string> queryParameter = new Dictionary<string, string>();
             IDictionary<string, string> headerSign = new Dictionary<string, string>();
