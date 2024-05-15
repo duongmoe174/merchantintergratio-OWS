@@ -7,6 +7,8 @@ using OWS;
 using System.Text;
 using System.Text.Json;
 using System.Security.Cryptography;
+using System.ComponentModel;
+using System.Globalization;
 namespace UtilOWS
 {
     class Util
@@ -147,7 +149,7 @@ namespace UtilOWS
             string format = "yyyyMMddTHHmmssZ";
 
             // Parse the string into a DateTime object
-            DateTime parsedDate = DateTime.ParseExact(isoTime, format, null);
+            DateTime parsedDate = DateTime.ParseExact(isoTime, format, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
             return parsedDate;
         }
 

@@ -15,8 +15,8 @@ namespace PaycollectUtil
     {
         public static readonly string yyyyMMdd = "yyyyMMdd";
         public static readonly string yyyyMMddTHHmmssZ = "yyyyMMddTHHmmssZ";
-        public static readonly string partnerHashCode = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
-        public static readonly string partner = "DUONGTT";
+        public static readonly string partnerHashCode = "F193D687BB3E7C103165EAD13AC2356F";
+        public static readonly string partner = "OP_FGPC";
         public static readonly string domainPrefix = "https://mtf.onepay.vn";
         public static readonly string urlPrefix = "/paycollect/api/v1";
 
@@ -180,13 +180,13 @@ namespace PaycollectUtil
 
             */
 
-            string requestHeader = "{\"X-OP-Date\":\"20240415T014044Z\",\"X-OP-Expires\":\"60000\",\"X-OP-Authorization\":\"OWS1-HMAC-SHA256 Credential=TESTPC1/20240415/onepay/paycollect/ows1_request,SignedHeaders=x-op-date;x-op-expires,Signature=a7cf76950862dbfca1b2e7f67f0dc1d7b7008606a4bdc4935d4007e43f27bd9a\",\"Content-Length\":\"374\",\"Content-type\":\"application/json\",\"Accept\":\"application/json\"}";
+            string requestHeader = "{\"X-OP-Date\":\"20240510T174732Z\",\"X-OP-Expires\":\"60000\",\"X-OP-Authorization\":\"OWS1-HMAC-SHA256 Credential=OP_FGPC/20240510/onepay/paycollect/ows1_request,SignedHeaders=x-op-date;x-op-expires,Signature=0a56319ac465e0a0356b2ec45e6dc4bcb75c1a8cbb74fa8d74583751c2537bc3\",\"Content-Length\":\"374\",\"Content-type\":\"application/json\",\"Accept\":\"application/json\"}";
             JsonDocument jsonReqHeader = JsonDocument.Parse(requestHeader);
             string requestAuthorization = jsonReqHeader.RootElement.GetProperty(Authorization.X_OP_AUTHORIZATION_HEADER).GetString();
             string requestOWSDate = jsonReqHeader.RootElement.GetProperty(Authorization.X_OP_DATE_HEADER).GetString();
             string requestOWSExpries = jsonReqHeader.RootElement.GetProperty(Authorization.X_OP_EXPIRES_HEADER).GetString();
 
-            string requestContent = "{\"bank_txn_ref\":\"BIL-MS4hA9p7QH-5up\",\"create_time\":\"2024-04-15 08:40:52\",\"state\":\"Successful\",\"amount\":\"150000\",\"currency\":\"VND\",\"remark\":\"chuyen tien 15\",\"user\":{ \"id\":\"USR0D00D76D5DF3A5E8\",\"reference\":\"1713145213906\",\"name\":\"TRAN MON\"},\"account\":{ \"id\":\"ACC40D69176842E7051\",\"account_number\":\"8888880000000403\",\"bank_name\":\"BIDV\",\"swift_code\":\"BIDVVNVX\"},\"merchant_id\":\"TESTPC1\"}";
+            string requestContent = "{\"bank_txn_ref\":\"BIL1v6vbzSdwX5pMkxh\",\"create_time\":\"2024-05-11 00:47:32\",\"state\":\"Successful\",\"amount\":\"100000\",\"remark\":\"701a397e78bafc96290d\",\"currency\":\"VND\",\"user\":{\"id\":\"USR6E8C235E87C4590E\",\"reference\":\"701a397e78bafc96290d\",\"name\":\"biendiok18\"},\"account\":{\"id\":\"ACC8E0903E70E2780BC\",\"account_number\":\"9630630000476059\",\"bank_name\":\"BIDV\",\"swift_code\":\"BIDVVNVX\"},\"merchant_id\":\"OP_FGPC\"}";
 
             JObject jsonContent = JsonConvert.DeserializeObject<JObject>(requestContent);
 
@@ -195,7 +195,7 @@ namespace PaycollectUtil
             Console.WriteLine(json1);
             Console.WriteLine("==================" + json1.Equals(requestContent) + "==================");
 
-            string requestURL = "https://dev-apigw.vinhomes.vn/web/api/v1/payment/onepay/NotifyFundTransfer?id=TCL7FB820851549C021";
+            string requestURL = "https://demo.fgstudio.vn/PayCollectCallback.aspx?id=TCLA5FDA27A6FF4A3A5";
 
             IDictionary<string, string> queryParameter = new Dictionary<string, string>();
             IDictionary<string, string> headerSign = new Dictionary<string, string>();
@@ -204,6 +204,7 @@ namespace PaycollectUtil
 
             byte[] payload = Encoding.UTF8.GetBytes(json1);
             DateTime timeStamp = Util.ParseIsoStringToDateTime(requestOWSDate);
+            Console.WriteLine("Parse timeStamp from IPN: " + timeStamp);
 
             Authorization calAuth = new Authorization(partner, partnerHashCode, "onepay", "paycollect", "PUT", requestURL, queryParameter, headerSign, payload, timeStamp, int.Parse(requestOWSExpries));
 
