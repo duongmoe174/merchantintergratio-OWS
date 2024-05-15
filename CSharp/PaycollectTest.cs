@@ -17,7 +17,7 @@ namespace PaycollectUtil
         public static readonly string yyyyMMddTHHmmssZ = "yyyyMMddTHHmmssZ";
         public static readonly string partnerHashCode = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
         public static readonly string partner = "DUONGTT";
-        public static readonly string domainPrefix = "https://onepay.vn";
+        public static readonly string domainPrefix = "https://mtf.onepay.vn";
         public static readonly string urlPrefix = "/paycollect/api/v1";
 
         public static void CallCreateUser()
