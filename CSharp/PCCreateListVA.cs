@@ -19,9 +19,9 @@ namespace CListVA
     {
         public static readonly string yyyyMMdd = "yyyyMMdd";
         public static readonly string yyyyMMddTHHmmssZ = "yyyyMMddTHHmmssZ";
-        public static readonly string partnerHashCode = "A3BB21445FFB0C4C83A8C62E03BC6070";
-        public static readonly string partner = "OP_AUM";
-        public static readonly string domainPrefix = "https://onepay.vn";
+        public static readonly string partnerHashCode = "PC7525892B2E41A8845E210BF0114BA1";
+        public static readonly string partner = "TESTPC1";
+        public static readonly string domainPrefix = "https://mtf.onepay.vn";
         public static readonly string urlPrefix = "/paycollect/api/v1";
 
         public static readonly string EXCEL_IMPORT_PATH = "E:\\MerchantImplementation\\OnePayOWS\\resource\\new1.xlsx";

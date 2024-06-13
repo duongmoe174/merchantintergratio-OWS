@@ -6,11 +6,6 @@ import Util
 import Authorization
 import json
 
-# moi truong that
-# DOMAIN_PREFIX = "https://onepay.vn"
-# PARTNER = "OP_AUM1"
-# ACCESS_KEY_ID = "57659650BA4CDCFFC324CA4F9E43086B"
-
 # moi truong dev
 # DOMAIN_PREFIX = "https://dev.onepay.vn"
 # PARTNER = "TEST_AUM"

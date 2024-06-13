@@ -21,13 +21,13 @@ public class PaycollectTest {
     yyyyMMddTHHmmssZ.setTimeZone(TimeZone.getTimeZone("UTC"));
   }
 
-  public static final String PARTNER = "TESTPC1";
-  public static final String PARTNER_KEY = "PC7525892B2E41A8845E210BF0114BA1";
+  public static final String PARTNER = "TESTPC5";
+  public static final String PARTNER_KEY = "PC7525892B2E41A8845E210BF0114BA5";
   public static final String URL_PREFIX = "/paycollect/api/v1";
   public static final String DOMAIN_PREFIX = "https://mtf.onepay.vn";
 
   public static void main(String[] args) throws Exception {
-    verifyOWSIpn();
+    callBatchs();
   }
 
   public static void callCreateUser() throws ParseException {
@@ -184,7 +184,7 @@ public class PaycollectTest {
     headerRequest.put(Authorization.X_OP_EXPIRES_HDR, "3600");
     headerRequest.put("Content-Length", content.length() + "");
     headerRequest.put("Content-Type", "application/json");
-
+    System.out.println(bodyRequest);
     Util.executePost(urlRequest, headerRequest, content);
   }
 
