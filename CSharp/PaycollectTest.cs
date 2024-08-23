@@ -8,17 +8,21 @@ using System.Text.Json;
 using Newtonsoft.Json;
 using System.Text.Json.Serialization;
 using Newtonsoft.Json.Linq;
+using AppConfig;
 
 namespace PaycollectUtil
 {
     public class PaycollectTest
     {
-        public static readonly string yyyyMMdd = "yyyyMMdd";
-        public static readonly string yyyyMMddTHHmmssZ = "yyyyMMddTHHmmssZ";
-        public static readonly string partnerHashCode = "PC7525892B2E41A8845E210BF0114BA1";
-        public static readonly string partner = "TESTPC1";
-        public static readonly string domainPrefix = "https://mtf.onepay.vn";
-        public static readonly string urlPrefix = "/paycollect/api/v1";
+        public static readonly string yyyyMMdd = Config.yyyyMMdd;
+        public static readonly string yyyyMMddTHHmmssZ = Config.yyyyMMddTHHmmssZ;
+        public static readonly string partner = Config.PC_MERCHANT_ID;
+        public static readonly string partnerHashCode = Config.PC_MERCHANT_KEY;
+        public static readonly string domain = Config.DOMAIN;
+        public static readonly string urlPrefix = Config.PC_URL_PREFIX;
+        public static readonly string region = Config.PC_REGION;
+        public static readonly string service = Config.PC_SERVICE;
+
 
         public static void CallCreateUser()
         {
@@ -51,7 +55,7 @@ namespace PaycollectUtil
             Authorization auth = new Authorization(partner, partnerHashCode, "onepay", "paycollect", "PUT",
         uri, queryParameter, headersSign, payload, currentDate, 3600);
 
-            string url = domainPrefix + uri;
+            string url = domain + uri;
 
             IDictionary<string, string> headerRequest = new Dictionary<string, string>();
             headerRequest.Add(Authorization.X_OP_AUTHORIZATION_HEADER, auth.sign());
@@ -81,7 +85,7 @@ namespace PaycollectUtil
             Authorization auth = new Authorization(partner, partnerHashCode, "onepay", "paycollect", "GET",
         uri, queryParameter, headersSign, payload, currentDate, 3600);
 
-            string url = domainPrefix + uri;
+            string url = domain + uri;
 
             IDictionary<string, string> headerRequest = new Dictionary<string, string>();
             headerRequest.Add(Authorization.X_OP_AUTHORIZATION_HEADER, auth.sign());
@@ -145,7 +149,7 @@ namespace PaycollectUtil
 
             Authorization authorization = new Authorization(partner, partnerHashCode, "onepay", "paycollect", "POST", uri, queryParameter, headersSign, payload, currentDate, 3600);
 
-            string requestUrl = domainPrefix + uri;
+            string requestUrl = domain + uri;
 
             IDictionary<string, string> headerRequest = new Dictionary<string, string>();
             headerRequest.Add(Authorization.X_OP_AUTHORIZATION_HEADER, authorization.sign());
@@ -180,13 +184,13 @@ namespace PaycollectUtil
 
             */
 
-            string requestHeader = "{\"X-OP-Date\":\"20240510T174732Z\",\"X-OP-Expires\":\"60000\",\"X-OP-Authorization\":\"OWS1-HMAC-SHA256 Credential=OP_FGPC/20240510/onepay/paycollect/ows1_request,SignedHeaders=x-op-date;x-op-expires,Signature=0a56319ac465e0a0356b2ec45e6dc4bcb75c1a8cbb74fa8d74583751c2537bc3\",\"Content-Length\":\"374\",\"Content-type\":\"application/json\",\"Accept\":\"application/json\"}";
+            string requestHeader = "{\"X-OP-Date\":\"20240821T024559Z\",\"X-OP-Expires\":\"60000\",\"X-OP-Authorization\":\"OWS1-HMAC-SHA256 Credential=OP_PARACAPC/20240821/onepay/paycollect/ows1_request,SignedHeaders=x-op-date;x-op-expires,Signature=2aaec3673b83f2dd4863e1ddb6789a0435c1e35adc537f856fee559f09cfcf79\",\"Content-Length\":\"374\",\"Content-type\":\"application/json\",\"Accept\":\"application/json\"}";
             JsonDocument jsonReqHeader = JsonDocument.Parse(requestHeader);
             string requestAuthorization = jsonReqHeader.RootElement.GetProperty(Authorization.X_OP_AUTHORIZATION_HEADER).GetString();
             string requestOWSDate = jsonReqHeader.RootElement.GetProperty(Authorization.X_OP_DATE_HEADER).GetString();
             string requestOWSExpries = jsonReqHeader.RootElement.GetProperty(Authorization.X_OP_EXPIRES_HEADER).GetString();
 
-            string requestContent = "{\"bank_txn_ref\":\"BIL1v6vbzSdwX5pMkxh\",\"create_time\":\"2024-05-11 00:47:32\",\"state\":\"Successful\",\"amount\":\"100000\",\"remark\":\"701a397e78bafc96290d\",\"currency\":\"VND\",\"user\":{\"id\":\"USR6E8C235E87C4590E\",\"reference\":\"701a397e78bafc96290d\",\"name\":\"biendiok18\"},\"account\":{\"id\":\"ACC8E0903E70E2780BC\",\"account_number\":\"9630630000476059\",\"bank_name\":\"BIDV\",\"swift_code\":\"BIDVVNVX\"},\"merchant_id\":\"OP_FGPC\"}";
+            string requestContent = "{\"bank_txn_ref\":\"BILGykzslSMLbSWdH5c\",\"create_time\":\"2024-08-21 09:45:58\",\"state\":\"Successful\",\"amount\":\"1325000\",\"remark\":\"NHAN TU 2281072020614 TRACE 821649 ND 65102965564\",\"currency\":\"VND\",\"user\":{\"id\":\"USRCA5FDC80B01E604D\",\"reference\":\"op51302\",\"name\":\"NW\"},\"account\":{\"id\":\"ACCC83AAED04B1D7CC2\",\"account_number\":\"06634082459\",\"bank_name\":\"VPBANK\",\"swift_code\":\"VPBKVNVX\"},\"merchant_id\":\"OP_PARACAPC\"}";
 
             JObject jsonContent = JsonConvert.DeserializeObject<JObject>(requestContent);
 
@@ -195,7 +199,7 @@ namespace PaycollectUtil
             Console.WriteLine(json1);
             Console.WriteLine("==================" + json1.Equals(requestContent) + "==================");
 
-            string requestURL = "https://demo.fgstudio.vn/PayCollectCallback.aspx?id=TCLA5FDA27A6FF4A3A5";
+            string requestURL = "https://banve.dongthienduong.com/api/v1/receive-one-pay?id=TCL0229150E6059D596";
 
             IDictionary<string, string> queryParameter = new Dictionary<string, string>();
             IDictionary<string, string> headerSign = new Dictionary<string, string>();

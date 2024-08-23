@@ -21,13 +21,13 @@ public class PaycollectTest {
     yyyyMMddTHHmmssZ.setTimeZone(TimeZone.getTimeZone("UTC"));
   }
 
-  public static final String PARTNER = "TESTPC5";
-  public static final String PARTNER_KEY = "PC7525892B2E41A8845E210BF0114BA5";
+  public static final String PARTNER = "OP_PARACAPC";
+  public static final String PARTNER_KEY = "2A98C3F19389C3DBF0031AC6E35153E2";
   public static final String URL_PREFIX = "/paycollect/api/v1";
-  public static final String DOMAIN_PREFIX = "https://mtf.onepay.vn";
+  public static final String DOMAIN_PREFIX = "https://onepay.vn";
 
   public static void main(String[] args) throws Exception {
-    callBatchs();
+    verifyOWSIpn();
   }
 
   public static void callCreateUser() throws ParseException {
@@ -213,15 +213,15 @@ public class PaycollectTest {
      *
      */
 
-    String requestHeader = "{\"X-OP-Date\":\"20240415T014044Z\",\"X-OP-Expires\":\"60000\",\"X-OP-Authorization\":\"OWS1-HMAC-SHA256 Credential=TESTPC1/20240415/onepay/paycollect/ows1_request,SignedHeaders=x-op-date;x-op-expires,Signature=a7cf76950862dbfca1b2e7f67f0dc1d7b7008606a4bdc4935d4007e43f27bd9a\",\"Content-Length\":\"374\",\"Content-type\":\"application/json\",\"Accept\":\"application/json\"}";
+    String requestHeader = "{\"X-OP-Date\":\"20240821T024559Z\",\"X-OP-Expires\":\"60000\",\"X-OP-Authorization\":\"OWS1-HMAC-SHA256 Credential=OP_PARACAPC/20240821/onepay/paycollect/ows1_request,SignedHeaders=x-op-date;x-op-expires,Signature=2aaec3673b83f2dd4863e1ddb6789a0435c1e35adc537f856fee559f09cfcf79\",\"Content-Length\":\"374\",\"Content-type\":\"application/json\",\"Accept\":\"application/json\"}";
     JsonObject jsonHeader = new JsonObject(requestHeader);
     String requestAuth = jsonHeader.getString(Authorization.X_OP_AUTHORIZATION_HDR);
     String requestOPDate = jsonHeader.getString(Authorization.X_OP_DATE_HDR);
     int requestExpries = Integer.parseInt(jsonHeader.getString(Authorization.X_OP_EXPIRES_HDR));
 
-    String requestContent = "{\"bank_txn_ref\":\"BIL-MS4hA9p7QH-5up\",\"create_time\":\"2024-04-15 08:40:52\",\"state\":\"Successful\",\"amount\":\"150000\",\"remark\":\"chuyen tien 15\",\"currency\":\"VND\",\"user\":{\"id\":\"USR0D00D76D5DF3A5E8\",\"reference\":\"1713145213906\",\"name\":\"TRAN MON\"},\"account\":{\"id\":\"ACC40D69176842E7051\",\"account_number\":\"8888880000000403\",\"bank_name\":\"BIDV\",\"swift_code\":\"BIDVVNVX\"},\"merchant_id\":\"TESTPC1\"}";
+    String requestContent = "{\"bank_txn_ref\":\"BILGykzslSMLbSWdH5c\",\"create_time\":\"2024-08-21 09:45:58\",\"state\":\"Successful\",\"amount\":\"1325000\",\"remark\":\"NHAN TU 2281072020614 TRACE 821649 ND 65102965564 \",\"currency\":\"VND\",\"user\":{\"id\":\"USRCA5FDC80B01E604D\",\"reference\":\"op51302\",\"name\":\"NW\"},\"account\":{\"id\":\"ACCC83AAED04B1D7CC2\",\"account_number\":\"06634082459\",\"bank_name\":\"VPBANK\",\"swift_code\":\"VPBKVNVX\"},\"merchant_id\":\"OP_PARACAPC\"}";
 
-    String requestURL = "https://dev-apigw.vinhomes.vn/web/api/v1/payment/onepay/NotifyFundTransfer?id=TCL7FB820851549C021";
+    String requestURL = "https://banve.dongthienduong.com/api/v1/receive-one-pay?id=TCL0229150E6059D596";
 
     Map<String, Object> queryParameters = new HashMap<>();
     Map<String, Object> headerSign = new HashMap<>();
@@ -234,6 +234,9 @@ public class PaycollectTest {
         queryParameters, headerSign, requestContent.getBytes(), timeStamp, requestExpries);
 
     String calOWS = calAuth.sign();
+
+    System.out.println(requestAuth);
+    System.out.println(calOWS);
 
     if (requestAuth.equals(calOWS)) {
       System.out.println("========= VALID =========");
